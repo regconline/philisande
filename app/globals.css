@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-white font-sans text-ink antialiased; }
+  h1, h2, h3, h4 { @apply font-display tracking-tight text-navy-900; }
+  ::selection { background: #dcebfa; color: #08234b; }
+  :focus-visible { outline: 2px solid #3882cb; outline-offset: 3px; border-radius: 6px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .eyebrow { @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-medical-600; }
+  .eyebrow::before { content: ""; @apply h-px w-6 bg-teal; }
+  .section { @apply py-16 sm:py-20 lg:py-24; }
+  .card { @apply rounded-3xl border border-navy-100/70 bg-white shadow-card; }
+  .input { @apply w-full rounded-xl border border-navy-100 bg-white px-4 py-3 text-[15px] text-ink placeholder:text-ink-muted/70 transition focus:border-medical focus:outline-none focus:ring-4 focus:ring-medical-100; }
+  .input[aria-invalid="true"] { @apply border-red-400 focus:ring-red-100; }
+  .label { @apply mb-1.5 block text-sm font-medium text-navy-900; }
+  .field-error { @apply mt-1.5 text-sm text-red-600; }
+  .pending-chip { @apply inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-50 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-amber-800; }
+  .demo-chip { @apply inline-flex items-center gap-1.5 rounded-full bg-amber-400 px-3 py-1 text-xs font-bold uppercase tracking-wider text-amber-950; }
+}
+
+.bg-grid {
+  background-image: radial-gradient(rgba(56, 130, 203, 0.13) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
